@@ -1,5 +1,7 @@
 i-on is a long-lived and iteratively built initiative and the Integration project is no exception. Regular updates are expected to add support for new programmes and institutions as the initiative grows, and maintenance will be necessary to keep producing robust and valid data each semester, as source data changes.
 
+![](https://github.com/i-on-project/integration/blob/master/img/ion_integration_architecture.png)
+
 ### i-on Integration Architecture
 The i-on Integration architecture has three major components: the application, the database, and the file repository.
 
