@@ -1,10 +1,10 @@
 Let us have a deeper look into the internal structure of each output file:
-[Timetable](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#timetable)
-[Academic Calendar](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#academic-calendar)
-[Evaluations Schedule](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#Evaluations-Schedule)
-[School Programmes](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#Evaluations-Schedule)
-[Evaluations Schedule](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#Evaluations-Schedule)
-[Schools](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#schools)
+* [Timetable](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#timetable)
+* [Academic Calendar](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#academic-calendar)
+* [Evaluations Schedule](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#Evaluations-Schedule)
+* [School Programmes](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#Evaluations-Schedule)
+* [Evaluations Schedule](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#Evaluations-Schedule)
+* [Schools](https://github.com/i-on-project/integration/wiki/Integration-Data-Model#schools)
 
 ### Timetable
 
