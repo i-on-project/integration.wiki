@@ -1,1 +1,13 @@
-Welcome to the integration wiki!
+Welcome to the i-On Integration Reference Documentation.
+
+The reference documentation is divided into the following sections
+
+* Introduction to i-On and i-On Integration
+* Architecture and Design
+* Integration Data Model
+* User Interface: Web API
+* Application Layer: Batch Processing
+* Domain Layers: Business Logic
+* Infrastructure Layer: Utility and generic functionality 
+* Deployment and Delivery
+* Glossary of Terms
