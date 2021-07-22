@@ -10,4 +10,6 @@ The reference documentation is divided into the following sections
 * Domain Layers: Business Logic
 * Infrastructure Layer: Utility and generic functionality 
 * Deployment and Delivery
-* Glossary of Terms
+
+### Glossary of Terms (https://github.com/i-on-project/integration/wiki/Glossary-of-Terms)
+Common terms, concepts and vocabulary of the i-on and academia.
