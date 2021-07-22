@@ -4,7 +4,7 @@
 
 [Architecture and Design](https://github.com/i-on-project/integration/wiki/Architecture-and-Design)
 
-Integration Data Model
+[Integration Data Model](https://github.com/i-on-project/integration/wiki/Integration-Data-Model)
 
 User Interface: Web API
 
