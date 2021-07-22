@@ -8,11 +8,13 @@ What is the i-On initiative, the i-On Integration, the background and their purp
 ### [Architecture and Design](https://github.com/i-on-project/integration/wiki/Architecture-and-Design)
 Describes the components of i-On Integration and how the application is structured.
 
-* Integration Data Model
-* User Interface: Web API
-* Application Layer: Batch Processing
-* Domain Layers: Business Logic
-* Infrastructure Layer: Utility and generic functionality 
-* Deployment and Delivery
+### [Integration Data Model](https://github.com/i-on-project/integration/wiki/Integration-Data-Model)
+The Integration data model, several structured formats in which the academic information is made available to the community
+
+### User Interface: Web API
+### Application Layer: Batch Processing
+### Domain Layers: Business Logic
+### Infrastructure Layer: Utility and generic functionality 
+### Deployment and Delivery
 ### [Glossary of Terms](https://github.com/i-on-project/integration/wiki/Glossary-of-Terms)
 Common terms, concepts and vocabulary of the i-on and academia.
