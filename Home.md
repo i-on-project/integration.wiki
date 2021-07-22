@@ -1,6 +1,6 @@
-Welcome to the i-On Integration Reference Documentation.
+TODO: logo i-on 
 
-The reference documentation is divided into the following sections
+Welcome to the i-On Integration Reference Documentation. The reference documentation is divided into the following sections
 
 ### [Introduction to i-On and i-On Integration](https://github.com/i-on-project/integration/wiki/Introduction-to-i-On-and-i-On-Integration)
 What is the i-On initiative, the i-On Integration, the background and their purpose.
