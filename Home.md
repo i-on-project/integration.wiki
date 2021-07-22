@@ -1,4 +1,4 @@
-TODO: logo i-on 
+![](https://github.com/i-on-project/integration/blob/master/img/i-on_logo.png)
 
 Welcome to the i-On Integration Reference Documentation. The reference documentation is divided into the following sections
 
