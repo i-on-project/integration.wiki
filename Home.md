@@ -5,7 +5,9 @@ Welcome to the i-On Integration Reference Documentation. The reference documenta
 ### [Introduction to i-On and i-On Integration](https://github.com/i-on-project/integration/wiki/Introduction-to-i-On-and-i-On-Integration)
 What is the i-On initiative, the i-On Integration, the background and their purpose.
 
-### [Architecture and Design]()
+### [Architecture and Design](https://github.com/i-on-project/integration/wiki/Architecture-and-Design)
+Describes the components of i-On Integration and how the application is structured.
+
 * Integration Data Model
 * User Interface: Web API
 * Application Layer: Batch Processing
