@@ -13,7 +13,10 @@ Describes the components of i-On Integration and how the application is structur
 The Integration data model, several structured formats in which the academic information is made available to the community
 
 ### User Interface: Web API
+
 ### [Application Layer: Batch Processing](https://github.com/i-on-project/integration/wiki/Application-Layer:-Batch-Processing)
+The application layer contains the application's core activity and task coordination. The section provides details about the implementation of Batch Jobs.
+
 ### Domain Layers: Business Logic
 ### Infrastructure Layer: Utility and generic functionality 
 ### Deployment and Delivery
