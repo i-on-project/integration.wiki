@@ -1,0 +1,10 @@
+I-On Integration uses batch processing techniques to acquire and process all unstructured data. To make use of these techniques we have opted to use the [Spring Batch framework](https://docs.spring.io/spring-batch/docs/current/reference/html/index.html). It enables the development of batch applications that run without user interaction. Spring Batch is a part of the Spring Framework, so it provides the same features as the former (inversion of control, dependency injection, etc.) while providing functionalities that support the implementation of Extract, Transform and Load (ETL) processes as transaction management, job processing statistics, job restart and resource management. It is scalable, it can be used for a simple use case such as of this project (reading a file, transform the data and load into a shared file repository), or more complex use cases (such as reading multiples chunks of data and transform high volumes of data). Additionally, provides an extended array of functionalities like asynchronous processing, parallelism, retries, and conditional.
+
+In essence Spring Batch is a state machine, in which the states and transitions make the composition of a batch job. Steps are the most usual form of state and can be of two types:
+
+* **Tasklet-based**: runs the execute method within the scope of a transaction in a loop until execute tells the step to stop.
+* **Chunk-based**: is intended for item-based processing. Each chunk-based step has up to three main parts: an ItemReader, an ItemProcessor (optional) and an ItemWriter.
+
+The central piece of Spring Batch is the `JobRepository`, which maintains job state and metrics. It is shared by all components of the framework, and in this implementation is backed by a Postgres database.
+Job execution is the responsibility of the `JobLauncher. Configured to use a new thread for each invocation, JobLauncher uses ThreadPoolTaskExecutor to execute each job. 
+Due to the challenge of maintaining consistency with multiple parallel commits posed by the git implementation, and performance not being a crucial factor, the executor is limited to a single working thread.
