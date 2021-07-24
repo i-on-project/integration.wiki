@@ -10,7 +10,7 @@
 
 [Application Layer: Batch Processing](https://github.com/i-on-project/integration/wiki/Application-Layer:-Batch-Processing)
 
-Domain Layers: Business Logic
+[Domain Layers: Business Logic](https://github.com/i-on-project/integration/wiki/Domain-Layers:-Business-Logic)
 
 Infrastructure Layer: Utility and generic functionality
 
