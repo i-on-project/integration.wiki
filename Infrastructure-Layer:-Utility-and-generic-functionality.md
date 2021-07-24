@@ -16,3 +16,36 @@ The `IHashRepository` interface allows clients to search for previously calculat
 Spring Batch maintains its own database schema to persist and retrieve data necessary to regular operation. To avoid creating additional database tables we have opted to create a database View that queries [Spring Batch’s default schema](https://docs.spring.io/spring-batch/docs/current/reference/html/schema-appendix.html#metaDataSchema) and provides a unified view of job metadata. 
 
 This query, if unchanged, produces multiple rows per job execution due to the `JOIN` with the `batch_job_execution_params` table as it contains one row for each job parameter, and these have a 1-to-many relationship with the `batch_job_execution` table. To avoid creating repeated tuples we use the `crosstab` function to pivot job parameters into table headers, thus allowing the query to return only one row per job execution.
+
+```SQL
+CREATE OR REPLACE VIEW public.vw_job_detail
+AS SELECT bje.job_instance_id AS id,
+    bji.job_name AS name,
+    timezone('utc'::text, bje.create_time) AS creation_date,
+    timezone('utc'::text, bje.start_time) AS start_date,
+    timezone('utc'::text, bje.end_time) AS end_time,
+        CASE
+            WHEN (bje.status::text = ANY (ARRAY['STARTED'::CHARACTER VARYING, 'STARTING'::CHARACTER VARYING]::text[])) AND timezone('utc'::text, bje.create_time) < (timezone('utc'::text, CURRENT_TIMESTAMP) - '01:00:00'::INTERVAL) THEN 'FAILED'::CHARACTER VARYING
+            ELSE bje.status
+        END AS STATUS,
+    ct.format AS output_format,
+    ct.institution,
+    ct.programme,
+    ct.uri AS resource_uri
+   FROM batch_job_execution bje
+     JOIN batch_job_instance bji ON bji.job_instance_id = bje.job_instance_id
+     JOIN crosstab('SELECT job_execution_id, key_name, string_val
+        FROM batch_job_execution_params
+        ORDER BY 1'::text, 'SELECT unnest(''{format,institution,programme,srcRemoteLocation}''::text[])'::text) ct(job_execution_id BIGINT, format CHARACTER VARYING(100), institution CHARACTER VARYING(250), programme CHARACTER VARYING(250), uri CHARACTER VARYING(250)) ON ct.job_execution_id = bje.job_execution_id;
+```
+
+The `IJobRepository` interface allows retrieval of all running jobs and querying for a specific job by its ID. The `IJobRepository` interface is implemented by the `IntegrationJobRepository` class, which makes use of JDBC to query the database and parse its data. `IntegrationJobRepository` also guarantees the database view described above is created, if not present, before the first query command.
+
+## Institution and Programme Repositories
+Information about supported Institutions and Programmes is stored in a project configuration file as described in Section 4.5. 
+The `IInstitutionRepository` interface allows querying institutions by their identifier, while the `IProgrammeRepository` interface expects an `InstitutionModel` object and a programme acronym to retrieve a `ProgrammeModel` object.
+Both interfaces’ implementations use the Jackson library’s YAML Factory utility to parse the configuration file and retrieve its contents.
+
+4.4.5	Database Schema
+Included in the `src/main/resources directory` is the `schema-postgresql.sql` file that is used by Spring to setup custom database schema configurations. In this file we have included the SQL script to create the table used by the File Hash repository as well as [Postgres’ tablefunc extension](https://www.postgresql.org/docs/current/tablefunc.html) that enables utility functions such as crosstab.
+
