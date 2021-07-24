@@ -14,6 +14,6 @@
 
 [Infrastructure Layer: Utility and generic functionality](https://github.com/i-on-project/integration/wiki/Infrastructure-Layer:-Utility-and-generic-functionality)
 
-Deployment and Delivery
+[Deployment and Delivery](https://github.com/i-on-project/integration/wiki/Deployment-and-Delivery)
 
 [Glossary of Terms](https://github.com/i-on-project/integration/wiki/Glossary-of-Terms)
