@@ -27,6 +27,8 @@ The configured environment deploys the following containerized images:
 * Postgres **database**, built from the official Alpine-based  image.
 * GitBucket **git server**, built from the main official image.
 
+![Docker compose services: app, database, git server](https://github.com/i-on-project/integration/blob/master/img/docker-compose.png)
+
 **Docker Compose** also allows the configuration of **dependencies between containers** to enforce a pre-determined **deployment order**. For this scenario, the a**pp container is configured to depend on the database container** being in started state, while the **git server container is expected to meet a health check** to confirm it is **ready to accept HTTP requests**.
 
 To mirror the production environment more closely, the **git server** is expected to have an **initial repository**. This is accomplished by defining a fourth service in Docker Compose, labeled **git-setup**, that **waits for the git server’s healthy status** to then create the repository through the git server’s Web API. Git-setup **shuts down** after executing this task.
