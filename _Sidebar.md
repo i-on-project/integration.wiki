@@ -6,6 +6,8 @@
 
 [Integration Data Model](https://github.com/i-on-project/integration/wiki/Integration-Data-Model)
 
+[Job Configuration](https://github.com/i-on-project/integration/wiki/Job-Configuration)
+
 [User Interface: Web API](https://github.com/i-on-project/integration/wiki/User-Interface:-Web-API)
 
 [Application Layer: Batch Processing](https://github.com/i-on-project/integration/wiki/Application-Layer:-Batch-Processing)
