@@ -18,7 +18,7 @@ Describes the layer responsible for handling all user interaction, even if the u
 ### [Application Layer: Batch Processing](https://github.com/i-on-project/integration/wiki/Application-Layer:-Batch-Processing)
 The application layer contains the application's core activity and task coordination. The section provides details about the implementation of Batch Jobs.
 
-### Domain Layers: Business Logic
+### [Domain Layers: Business Logic](https://github.com/i-on-project/integration/wiki/Domain-Layers:-Business-Logic)
 ### Infrastructure Layer: Utility and generic functionality 
 ### Deployment and Delivery
 ### [Glossary of Terms](https://github.com/i-on-project/integration/wiki/Glossary-of-Terms)
