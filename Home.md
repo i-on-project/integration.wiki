@@ -19,7 +19,11 @@ Describes the layer responsible for handling all user interaction, even if the u
 The application layer contains the application's core activity and task coordination. The section provides details about the implementation of Batch Jobs.
 
 ### [Domain Layers: Business Logic](https://github.com/i-on-project/integration/wiki/Domain-Layers:-Business-Logic)
-### Infrastructure Layer: Utility and generic functionality 
+Details the domain layer which contains the business objects that form the business logic.
+
+### [Infrastructure Layer: Utility and generic functionality](https://github.com/i-on-project/integration/wiki/Infrastructure-Layer:-Utility-and-generic-functionality)
+This section describes the generic technical capabilities and services that support i-on Integration.
+
 ### [Deployment and Delivery](https://github.com/i-on-project/integration/wiki/Deployment-and-Delivery)
 Describes app containerization, deployment, and CI/CD pipelines.
 
