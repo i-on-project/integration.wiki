@@ -2,7 +2,7 @@ The _Domain Layer_ contains **all business logic** about how to interpret the ra
 This module is further divided by each currently supported job type (class timetables, academic calendar, and evaluation schedule) as each of these requires specific parsing logic and object construction.
 
 ## PDF Data Extraction
-PDF data extraction is done using iText and Tabula. This activity is triggered in the job’s `extractPDF` step. iText is used through the call to the extract method in the `ITextPdfExtractor` class and Tabula by invoking a custom extractor implemented through an object declaration. 
+PDF data extraction is done using [iText](https://github.com/itext/itext7) and Tabula(https://github.com/tabulapdf/tabula). This activity is triggered in the job’s `extractPDF` step. iText is used through the call to the extract method in the `ITextPdfExtractor` class and Tabula by invoking a custom extractor implemented through an object declaration. 
 While iText output is in plain text, Tabula fetches the tables in the PDF maintaining the column and row format and returns an array of JSON objects representing a table. Each table will have the following name/value pairs:
 
 ```json
