@@ -1,12 +1,18 @@
 The infrastructure layer provides generic technical capabilities that could, in theory, be reused in any other project.
 This layer includes functionality such as downloading a remote file, interacting with a git server, connecting to a database, or emitting notifications.
-## Scheduler
-I-on Integration no longer schedules its own job executions and exposes a public API to this effect, delegating scheduling tasks to outside actors.
-This design allows other i-on projects to request job executions on demand, as they might have their own internal logic to detect or predict source data changes (or simply require data in a format that is not yet available). However, this is not sufficient to guarantee data will be updated regularly and predictably.
-To keep data updated on a regular and predictable basis we have introduced the Scheduler component. The Scheduler’s main and only responsibility is to periodically call Integration’s web API to trigger job executions.
 
-## File Repository
-Part of the decoupling between the Integration and Core projects was the deprecation of the Write API which led to the need to create the shared File Repository.
-This repository is designed to act as an intermediate data holder that can be read and written to programmatically by all i-on projects. 
-Several alternate services fit this purpose such as Microsoft SharePoint  or Google Drive , but the choice was made to use a git  repository hosted on GitHub as it meets our requirements: can be used as a file repository, allows public access, and provides versioning. Additionally, GitHub allows the creation of Pull Requests, to be used as a manual quality control mechanism to ensure files are reviewed by a human before being made available to the public at large.
-Output files are exported to the [integration-data GitHub repository](https://github.com/i-on-project/integration-data). More information about the file structure can be found in the readme section of that project.
+## Git Handler
+Submitting data to a git repository is one of the main new features of Integration ‘21 due to the decision to submit all output to a common repository on GitHub. To interact with Git, we have opted to use the [JGit library](https://www.eclipse.org/jgit/). JGit exposes two API levels: plumbing and porcelain. Plumbing APIs are for interaction with low-level objects while the porcelain APIs allow for more user-friendly and high-level interactions.
+To encapsulate dependencies and implementation details we created two interfaces:
+* `IGitHandlerFactory` is a functional interface whose single method, checkout, returns an `IGitHandler` object. Checkout expects authentication information to connect to a remote repository, as well as the path to a local directory on which to place retrieved data.
+* The `IGitHandler` interface is an abstraction for interactions with a single Git repository that exposes a subset of Git commands such as `add`, `commit`, and `push`.
+`IGitHandler` defines an update method that updates the repository by running `git fetch` and `git pull`, verifies if the target branch exists in the remote server and, if it does not, will create and publish the branch.
+
+## File Hash
+File hashes are used by file parsers on the _Domain Layer_ to skip processing files that have already been parsed. This service is provided by the `IFileDigest` functional interface that expects a `File` argument and returns a `ByteArray` containing its calculated hash value. Its implementation, `FileDigestImpl`, calculates the file’s hash value using a Message Digest with the SHA-256 algorithm.
+The `IHashRepository` interface allows clients to search for previously calculated hashes, as well as inserting or updating hash values in the database.
+
+## Integration Job Repository
+Spring Batch maintains its own database schema to persist and retrieve data necessary to regular operation. To avoid creating additional database tables we have opted to create a database View that queries [Spring Batch’s default schema](https://docs.spring.io/spring-batch/docs/current/reference/html/schema-appendix.html#metaDataSchema) and provides a unified view of job metadata. 
+
+This query, if unchanged, produces multiple rows per job execution due to the `JOIN` with the `batch_job_execution_params` table as it contains one row for each job parameter, and these have a 1-to-many relationship with the `batch_job_execution` table. To avoid creating repeated tuples we use the `crosstab` function to pivot job parameters into table headers, thus allowing the query to return only one row per job execution.
