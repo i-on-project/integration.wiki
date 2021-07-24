@@ -2,12 +2,12 @@ i-on is a long-lived and iteratively built initiative and the Integration projec
 
 ![](https://github.com/i-on-project/integration/blob/master/img/ion_integration_architecture.png)
 
-### i-on Integration Architecture
+## i-on Integration Architecture
 The i-on Integration architecture has three major components: the application, the database, and the file repository.
 
 The application, containing business logic and handling all processing tasks. A Postgres database that contains the Spring Batch Metadata that holds the information related to batch job instances, batch job execution, and step execution. Finally, the file repository server, where output files resulting from job execution are stored, is implemented as a Git repository hosted on a Git server.
 
-### i-on Integration project structure
+## i-on Integration project structure
 As described in the figure below the architecture is divided in four layers that provide separation of concerns, splitting concepts integral to i-on Integration. Each layer only interacts with layers below it in the architecture diagram.
 
 ![](https://github.com/i-on-project/integration/blob/master/img/ion_Layered%20Architecture.png)
