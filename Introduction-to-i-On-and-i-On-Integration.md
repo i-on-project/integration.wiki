@@ -6,11 +6,11 @@ i-on Integration is a key component of the initiative providing it with informat
 I-on is an open-source academic information aggregation and distribution system, whose purpose is to collect and present this data in a simple and meaningful way and provide a set of functionalities to make students' lives easier, such as building course schedules or keeping track of tests and exams.
 It is a multi-semester initiative started in 2020 as a source of durable student projects, to be deployed, used, and maintained but also to be used as a playground for experimentation for software architecture, project organization and deployment and operation techniques.
 It is composed of five projects:
-1. i-on Core is the repository of academic information which other projects will access through Core’s Web API . 
-2. i-on Web is making its debut this term and provides a web interface for the information available in i-on Core.
-3. i-on Android is an application for Android devices to present academic information.
-4. i-on Codegarten allows the creation and management of git repos used by students working on course assignments, making its first appearance in the current term. 
-5. i-on Integration retrieves and parses information from external sources, making it available for all i-on projects.
+1. [i-on Core](https://github.com/i-on-project/core) is the repository of academic information which other projects will access through Core’s Web API . 
+2. [i-on Web](https://github.com/i-on-project/web) provides a web interface for the information available in i-on Core.
+3. [i-on Android](https://github.com/i-on-project/android) is an application for Android devices to present academic information.
+4. [i-on Codegarten](https://github.com/i-on-project/codegarten) allows the creation and management of git repos used by students working on course assignments, making its first appearance in the current term. 
+5. [i-on Integration](https://github.com/i-on-project/integration) retrieves and parses information from external sources, making it available for all i-on projects.
 
 ### i-On Integration
 i-on Integration obtains and processes unstructured data, normalizes, and publishes it in a consistent and structured format to be consumed by other i-on projects. The current scope expects retrieval of data available in Portable Document Format (PDF) from online institution resources, which is then processed to generate output in JSON or YAML format. 
