@@ -10,3 +10,4 @@ The application, containing business logic and handling all processing tasks. A 
 ### i-on Integration project structure
 As described in the figure below the architecture is divided in four layers that provide separation of concerns, splitting concepts integral to i-on Integration. Each layer only interacts with layers below it in the architecture diagram.
 
+![](https://github.com/i-on-project/integration/blob/master/img/ion_Layered%20Architecture.png)
