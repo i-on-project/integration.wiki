@@ -1,10 +1,14 @@
 Academic information, such as class schedules, or academic calendars, is often scattered throughout each institution's webpage, departmental sections, or its Learning Management System, and typically in distinct formats. This data dispersion provides a challenge for students to navigate through, making simple tasks such as picking out a class schedule confusing and time consuming.<br>
+
 The i-on initiative aims to be a single point of reference to the academic community, aggregating published information regarding term calendars, timetables, courses, and other items of relevance.<br>
+
 i-on Integration is a key component of the initiative providing it with information from external sources in a structured and consistent format. 
 
 ## The i-on Initiative
 I-on is an open-source academic information aggregation and distribution system, whose purpose is to collect and present this data in a simple and meaningful way and provide a set of functionalities to make students' lives easier, such as building course schedules or keeping track of tests and exams.<br>
+
 It is a multi-semester initiative started in 2020 as a source of durable student projects, to be deployed, used, and maintained but also to be used as a playground for experimentation for software architecture, project organization and deployment and operation techniques.<br>
+
 It is composed of five projects:
 1. [i-on Core](https://github.com/i-on-project/core) is the repository of academic information which other projects will access through Core’s Web API . 
 2. [i-on Web](https://github.com/i-on-project/web) provides a web interface for the information available in i-on Core.
