@@ -15,5 +15,4 @@ It is composed of five projects:
 ### i-On Integration
 i-on Integration obtains and processes unstructured data, normalizes, and publishes it in a consistent and structured format to be consumed by other i-on projects. The current scope expects retrieval of data available in Portable Document Format (PDF) from online institution resources, which is then processed to generate output in JSON or YAML format. 
 
-
-TODO image
+![](https://github.com/i-on-project/integration/blob/master/img/ion_integration_high-level_overview%20.png)
