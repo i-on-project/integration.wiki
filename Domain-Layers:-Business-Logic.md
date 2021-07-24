@@ -68,7 +68,7 @@ Individual cell height, in the timetable region, also differs slightly from last
 
 Other necessary changes include adapting Regular Expressions (Regex) clauses to match this year’s file formats while maintaining compatibility with previous formats. 
 
-## Academic Calendar
+### Academic Calendar
 The file containing the Academic Calendar 2020/2021 for ISEL is composed of three tables, one for the winter term and two for the summer term, for the latter each table is in a different page of the PDF.
 The transformation into business objects start with the invocation of the static factory method from in the AcademicCalendar data class. Throughout the installation of the object Regex is used to parse from RawCalendarData the various parts that compose the calendar:
 * Calendar Term, which states the academic year plus the calendar term.
@@ -77,7 +77,7 @@ The transformation into business objects start with the invocation of the static
 * Lectures provides with the dates for the start and end of the lectures, associated with the curricular term. Different curricular terms may have different starting dates.
 * Other Events provides other dates such as timetable release dates, project final delivery date, and others.
 To support the different date formats available in the raw data a DateUtils object was created to support the conversions using the Locale class from java.util. So, when parsing a string to convert it to a date the Portuguese language will be supported.
-Locale definition follows IETF (Internet Engineering Task Force) BCP (Best Current Practice) 47 Language Tags , which enable the usage of tags to indicate the language that is going to be used. For this calendar, we use “pt”. This approach allows the use of other languages in the future, if needed.
+Locale definition follows [IETF (Internet Engineering Task Force) BCP (Best Current Practice) 47 Language Tags](https://tools.ietf.org/rfc/bcp/bcp47.txt), which enable the usage of tags to indicate the language that is going to be used. For this calendar, we use “pt”. This approach allows the use of other languages in the future, if needed.
 The date parsing required the use of Regex to determine if the string was a single date or a date range, and in that case if was spanning several years or months. As an example of the calendar we parsed, in Portuguese, the different possibilities in date format could be:
 * 9 de setembro de 2020 
 * 1 de dezembro de 2020 a 3 de janeiro de 2021
@@ -85,3 +85,9 @@ The date parsing required the use of Regex to determine if the string was a sing
 * 17 de fevereiro a 2 de março de 2021
 If initially we considered Date class as the standard for all the dates that were obtained, we understood that Date is obsolete and should not be used. This is because Date is mutable, so it is possible to circumvent an invariant of a piece of code using Date (Block, 2018). As such, we decided to use `LocalDate` and `ZonedDateTime`, the first as a standard date representation without time-zone, the later for the timestamp used in the JSON and YAML output files with the PDF creation date time and retrieval date time.
 
+### Exam Schedule
+The exam schedule file for the scoped institution for the current calendar term is a multi-page PDF with three different tables. Due to the complexity of the implementation of the exam schedule we decided, in alignment with our supervisor, to focus on the exams and not include tests, nor the locations of the exams.
+The file is a PDF originating from Google Sheets, which kept the table structure valid and thus enabling the reading of its contents by Tabula. If the production of the PDF file would be as similar as last year, we would not be so fortunate, as the PDF was a scanned document, which would require Optical Character Recognition (OCR) for the text to be extracted.
+As described earlier, Tabula produces a JSON object, that it is converted when the business objects are built, to a Table object, each line an array of Cell.
+As in the academic calendar, the from static factory method in the Evaluations data class triggers the construction of the Business Object from the RawEvaluationsData.
+Each line iteration checks what type of exams the course has in the table and adds an exam to a list. By taking consideration if the course is a Winter or a Summer course it will fetch the data from the appropriated columns, which then is used to create and add the exam events to the exam list in the Evaluations Business Object.
