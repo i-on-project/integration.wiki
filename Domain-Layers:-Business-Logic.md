@@ -55,17 +55,22 @@ Parsing ISEL timetable data was already a supported feature on the first iterati
 Adapting the parser to the 2020-2021's timetable format proved challenging due to an unforeseen error that caused all instructor data, extracted from the lower half of the sheet, to be unordered. The exact cause is unclear, but it was possible to determine that the instructor data section was being interpreted incorrectly.
 Instead of the expected output consisting of an ordered set of rows, from top to bottom, and each row containing an ordered set of columns, from left to right as shown in below, the parsed result contained a set of cells ordered in a zig-zag pattern.
 
-<TODO: Figure 5.1: Expected row and column ordering in Timetable data>
-<TODO: Figure 5.2: Erroneous row and column ordering in Timetable data>
+**Expected parsing:**
+
+![Expected instructor parsing](https://github.com/i-on-project/integration/blob/master/img/instructors_ok.png)
+
+**Incorrect parsing obtained:**
+
+![Incorrect instructor parsing](https://github.com/i-on-project/integration/blob/master/img/instructors_error.png)
 
 Tabula’s API supports a set of parameters in its extract method that can be used to mark a specific area of the file for parsing. By making use of this feature the area containing instructor data, as seen in te figure below, was parsed separately to obtain properly structured data without changing the result format.
 
-<TODO: Figure 5.3: Timetable parsing regions>
+![Timetable parsing regions](https://github.com/i-on-project/integration/blob/master/img/timetable_regions.png)
 
 Albeit counterintuitive the only working solution found was to change the `extraction_method` parameter into `stream` which, despite being more appropriate for cells without ruling lines, managed to parse the instructor data regions correctly.
 Individual cell height, in the timetable region, also differs slightly from last year’s, increasing from about 15 points per cell to approximately 20. Each of these cells represent a specific 30-minute timeslot (i.e., from 8:30 to 9:00). This change is relevant due to the way class duration is calculated, which is based on aggregate cell height.
 
-<TODO: Figure>
+![Cell height diagram](https://github.com/i-on-project/integration/blob/master/img/cell_height.png)
 
 Other necessary changes include adapting Regular Expressions (Regex) clauses to match this year’s file formats while maintaining compatibility with previous formats. 
 
@@ -102,7 +107,7 @@ Each line iteration checks what type of exams the course has in the table and ad
 Data Transfer Objects are used to transfer data between layers and are produced from the Business Objects using static factory methods in the DTOs data classes. 
 If the implementation for the academic calendar and the evaluations the implementation was simple, for the timetable the construction of the DTOs required more effort since the respective business objects were defined to be used with i-on Core 2020 Write API as shown below:
  
-<Figure 4.5: Timetable Business Objects>
+![Timetable business objects](https://github.com/i-on-project/integration/blob/master/img/timetable_model_objs.png)
 
 Using Kotlin’s Collection operations the result is a `TimetableDto` that mimics the output format described in the [Integration Data Model](https://github.com/i-on-project/integration/wiki/Integration-Data-Model) section.
 These DTOs will be wrapped in the `ParsedData` object used by the `Dispatcher` described in the [Application Layer](https://github.com/i-on-project/integration/wiki/Application-Layer:-Batch-Processing) section and used to produce the output file that is going to be saved in the file repository.
