@@ -34,8 +34,19 @@ To mirror the production environment more closely, the **git server** is expecte
 # Continuous Integration / Continuous Delivery pipelines
 Integration’s deployment model relies on three distinct [GitHub Actions](https://docs.github.com/en/actions) pipelines. All pipelines test, compile, and build the code, producing a Docker image if successful. Each pipeline has different trigger conditions and specific behavior:
 * The [Pull Request pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_PR.yml), triggered whenever a Pull Request is opened or updated, simply tests, and builds the code.
-* The [Staging Pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_Staging.yml) runs when a push is made to the main branch and deploys the application into the Staging environment.
+* The [Staging Pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_Staging.yml) runs when a push is made to the main branch and deploys the application into the Staging environment (on Heroku).
 * The [Production Pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_Production.yml) builds and deploys the application image into the GitHub Container Registry. 
 
 Pipelines are configured via YAML files that are stored and versioned alongside the application’s source code under the [/.github/workflows/ directory](https://github.com/i-on-project/integration/tree/master/.github/workflows) on the main Git repository.
 
+## Deploying to Heroku
+The deployment to the staging environment in Heroku is done through a [GitHub Actions workflow](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_Staging.yml), triggered whenever a commit is pushed into the main/master branch, which happens after a successful Pull Request is closed. The workflow uses the [Heroku Deploy GitHub Action](https://github.com/AkhileshNS/heroku-deploy) to build and deploy the solution in a Docker container.
+
+Data is persisted using a [Heroku Postgres](https://www.heroku.com/postgres) resource. The **DATABASE_URL**, obtained through the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli), despite its name, **contains the host, user, and password** information to access the Postgres instance. These credentials **can** change under certain circumstances such as hardware failures, security issues, or automated failover events, thus not allowing their values to be stored in [GitHub secrets](https://docs.github.com/en/actions/reference/encrypted-secrets).
+
+The ephemeral nature of Postgres credentials requires their values be retrieved through the Heroku CLI and passed to the container in build time. 
+This information is parsed using GitHub [split-by Action](https://github.com/rishabhgupta/split-by), a GitHub Custom Action used to split strings, and set the parsed data as environment variables in the Docker container.
+
+The use of Heroku CLI through GitHub Actions requires the Heroku API key to be set as a GitHub secret in the repository. To ensure that none of these secrets and passwords are visible in pipeline logs the GitHub Actions command add-mask is used.
+Database data is **reset before each deployment** to guarantee all Staging versions work on a clean environment.
+Once deployment is complete Heroku re-launches the container using the new Docker image.
