@@ -31,3 +31,11 @@ The configured environment deploys the following containerized images:
 
 To mirror the production environment more closely, the **git server** is expected to have an **initial repository**. This is accomplished by defining a fourth service in Docker Compose, labeled **git-setup**, that **waits for the git server’s healthy status** to then create the repository through the git server’s Web API. Git-setup **shuts down** after executing this task.
 
+# Continuous Integration / Continuous Delivery pipelines
+Integration’s deployment model relies on three distinct [GitHub Actions](https://docs.github.com/en/actions) pipelines. All pipelines test, compile, and build the code, producing a Docker image if successful. Each pipeline has different trigger conditions and specific behavior:
+* The [Pull Request pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_PR.yml), triggered whenever a Pull Request is opened or updated, simply tests, and builds the code.
+* The [Staging Pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_Staging.yml) runs when a push is made to the main branch and deploys the application into the Staging environment.
+* The [Production Pipeline](https://github.com/i-on-project/integration/blob/master/.github/workflows/IOnIntegration_Production.yml) builds and deploys the application image into the GitHub Container Registry. 
+
+Pipelines are configured via YAML files that are stored and versioned alongside the application’s source code under the [/.github/workflows/ directory](https://github.com/i-on-project/integration/tree/master/.github/workflows) on the main Git repository.
+
