@@ -30,5 +30,5 @@ This section describes the generic technical capabilities and services that supp
 ### [Deployment and Delivery](https://github.com/i-on-project/integration/wiki/Deployment-and-Delivery)
 Describes app containerization, deployment, and CI/CD pipelines.
 
-### [Glossary of Terms](https://github.com/i-on-project/integration/wiki/Glossary-of-Terms)
+### [Glossary of Terms✅](https://github.com/i-on-project/integration/wiki/Glossary-of-Terms)
 Common terms, concepts and vocabulary of the i-on and academia.
