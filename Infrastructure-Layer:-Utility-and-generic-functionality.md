@@ -46,6 +46,6 @@ Information about supported Institutions and Programmes is stored in a project c
 The `IInstitutionRepository` interface allows querying institutions by their identifier, while the `IProgrammeRepository` interface expects an `InstitutionModel` object and a programme acronym to retrieve a `ProgrammeModel` object.
 Both interfaces’ implementations use the Jackson library’s YAML Factory utility to parse the configuration file and retrieve its contents.
 
-4.4.5	Database Schema
+##	Database Schema
 Included in the `src/main/resources directory` is the `schema-postgresql.sql` file that is used by Spring to setup custom database schema configurations. In this file we have included the SQL script to create the table used by the File Hash repository as well as [Postgres’ tablefunc extension](https://www.postgresql.org/docs/current/tablefunc.html) that enables utility functions such as crosstab.
 
