@@ -12,7 +12,7 @@ Describes the components of i-On Integration and how the application is structur
 ### [Integration Data Model](https://github.com/i-on-project/integration/wiki/Integration-Data-Model)
 The Integration data model, several structured formats in which the academic information is made available to the community
 
-### User Interface: Web API
+### [User Interface: Web API](https://github.com/i-on-project/integration/wiki/User-Interface:-Web-API)
 Describes the layer responsible for handling all user interaction, even if the user is another machine, via a simple web API for job management.
 
 ### [Application Layer: Batch Processing](https://github.com/i-on-project/integration/wiki/Application-Layer:-Batch-Processing)
