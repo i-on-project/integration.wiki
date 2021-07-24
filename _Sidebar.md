@@ -1,4 +1,4 @@
-[Home](https://github.com/i-on-project/integration/wiki/home)
+[Home 🏠](https://github.com/i-on-project/integration/wiki/home)
 
 [Introduction to i-On and i-On Integration](https://github.com/i-on-project/integration/wiki/Introduction-to-i-On-and-i-On-Integration)
 
